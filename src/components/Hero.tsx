@@ -10,7 +10,6 @@ export default function Hero() {
     offset: ["start start", "end start"]
   });
 
-  const portraitY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
   const textY = useTransform(scrollYProgress, [0, 1], ["0%", "60%"]);
 
   const wordInitial = { clipPath: "inset(0 100% 0 0)" };
@@ -66,33 +65,6 @@ export default function Hero() {
           >
             AND I
           </motion.span>
-
-          {/* Central Portrait */}
-          <motion.div 
-            style={{ y: portraitY }}
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.5, delay: 0.6, ease: "easeOut" }}
-            className="relative w-[35vw] max-w-[400px] aspect-[3/4] mx-auto z-10 group"
-          >
-            <div className="absolute inset-0 bg-[#0c0b09] z-0" />
-            
-            {/* The Image (Placeholder using div for now, but configured with mix-blend-luminosity) */}
-            <div 
-              className="absolute inset-0 bg-cover bg-center grayscale mix-blend-screen opacity-80"
-              style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=1287&auto=format&fit=crop")' }}
-            />
-            
-            {/* Glitch effects (visible on hover or continuous but subtle) */}
-            <div className="absolute inset-0 overflow-hidden mix-blend-screen opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-              <div className="glitch-layer glitch-layer-1 bg-cover bg-center grayscale" style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=1287&auto=format&fit=crop")' }} />
-              <div className="glitch-layer glitch-layer-2 bg-cover bg-center grayscale" style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=1287&auto=format&fit=crop")' }} />
-            </div>
-
-            {/* Frame lines around portrait */}
-            <div className="absolute -inset-0 border border-border-line pointer-events-none" />
-            <div className="absolute -inset-2 border border-grid-line pointer-events-none" />
-          </motion.div>
 
           <motion.span 
             initial={wordInitial} animate={wordAnimate} transition={getTransition(3)}
