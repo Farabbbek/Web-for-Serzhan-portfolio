@@ -14,21 +14,21 @@ export default function Hero() {
 
   const wordInitial = { clipPath: "inset(0 100% 0 0)" };
   const wordAnimate = { clipPath: "inset(0 0% 0 0)" };
-  const wordTransition = { duration: 1.2, ease: [0.77, 0, 0.17, 1] as const };
+  const wordTransition = { duration: 0.8, ease: [0.16, 1, 0.3, 1] as const };
 
   // Stagger calculations
   const getTransition = (idx: number) => ({
     ...wordTransition,
-    delay: 0.1 + idx * 0.08
+    delay: idx * 0.07
   });
 
   // Vertical Grid Lines
   const columns = 5;
 
   return (
-    <section ref={containerRef} className="relative w-full min-h-screen overflow-hidden bg-background pt-24 pb-12 flex flex-col justify-between">
+    <section ref={containerRef} className="relative w-full min-h-screen overflow-hidden bg-background flex flex-col justify-between pt-24 pb-4">
       {/* Background Grid Lines rendering */}
-      <div className="absolute inset-0 z-0 pointer-events-none grid grid-cols-5 w-full h-full px-6">
+      <div className="absolute inset-0 z-0 pointer-events-none grid grid-cols-5 w-full h-full px-4">
         {Array.from({ length: columns + 1 }).map((_, i) => (
           <motion.div 
             key={i}
@@ -40,89 +40,72 @@ export default function Hero() {
         ))}
       </div>
 
-      <div className="relative z-10 w-full h-full flex flex-col flex-1 px-6 font-display uppercase font-semibold leading-[0.85] tracking-tight text-[12vw] sm:text-[140px] md:text-[160px] xl:text-[200px] 2xl:text-[240px]">
-        {/* Row 1 */}
-        <motion.div style={{ y: textY }} className="flex justify-between items-start mt-12 md:mt-24 w-full">
-          <motion.span 
-            initial={wordInitial} animate={wordAnimate} transition={getTransition(0)}
-            className="block"
-          >
-            I&apos;M
-          </motion.span>
-          <motion.span 
-            initial={wordInitial} animate={wordAnimate} transition={getTransition(1)}
-            className="block"
-          >
-            SERZHAN
-          </motion.span>
+      <motion.div 
+        style={{ y: textY, fontSize: 'clamp(80px, 15vw, 200px)' }} 
+        className="relative z-10 w-full px-4 grid grid-cols-[3fr_1fr_6fr] gap-y-0 mt-32 md:mt-24 font-display font-extrabold uppercase leading-[0.8] tracking-[-0.02em] whitespace-nowrap"
+      >
+        {/* ROW 1 */}
+        <motion.div className="col-start-1" initial={wordInitial} animate={wordAnimate} transition={getTransition(0)}>
+          I&apos;M
+        </motion.div>
+        <motion.div className="col-start-3" initial={wordInitial} animate={wordAnimate} transition={getTransition(1)}>
+          SERZHAN
         </motion.div>
 
-        {/* Row 2 */}
-        <motion.div style={{ y: textY }} className="flex justify-between items-center w-full my-[-2%] md:my-[-4%] relative z-20">
-          <motion.span 
-            initial={wordInitial} animate={wordAnimate} transition={getTransition(2)}
-            className="block self-end pb-8"
-          >
-            AND I
-          </motion.span>
-
-          <motion.span 
-            initial={wordInitial} animate={wordAnimate} transition={getTransition(3)}
-            className="block self-start pt-8"
-          >
-            MAKE
-          </motion.span>
+        {/* ROW 2 */}
+        <motion.div className="col-start-1" initial={wordInitial} animate={wordAnimate} transition={getTransition(2)}>
+          AND I
+        </motion.div>
+        <motion.div className="col-start-3" initial={wordInitial} animate={wordAnimate} transition={getTransition(3)}>
+          MAKE
         </motion.div>
 
-        {/* Row 3 */}
-        <motion.div style={{ y: textY }} className="flex justify-between items-end w-full">
-          <motion.span 
-            initial={wordInitial} animate={wordAnimate} transition={getTransition(4)}
-            className="block"
-          >
-            IDEAS
-          </motion.span>
-          <motion.span 
-            initial={wordInitial} animate={wordAnimate} transition={getTransition(5)}
-            className="block text-accent mix-blend-screen"
-          >
-            WORK
-          </motion.span>
+        {/* ROW 3 */}
+        <motion.div className="col-start-1" initial={wordInitial} animate={wordAnimate} transition={getTransition(4)}>
+          I
         </motion.div>
-      </div>
+
+        {/* ROW 4 */}
+        <motion.div className="col-start-1" initial={wordInitial} animate={wordAnimate} transition={getTransition(5)}>
+          IDEAS
+        </motion.div>
+        <motion.div className="col-start-3 text-accent" initial={wordInitial} animate={wordAnimate} transition={getTransition(6)}>
+          WORK
+        </motion.div>
+      </motion.div>
 
       {/* Small corner labels */}
       <motion.div 
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 1.2 }}
-        className="absolute top-32 left-8 font-body text-[10px] tracking-widest text-muted uppercase z-0"
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.7 }}
+        className="absolute top-32 left-4 font-body text-[10px] tracking-widest text-muted uppercase z-20"
       >
         VFX Artist
       </motion.div>
       <motion.div 
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 1.3 }}
-        className="absolute top-auto bottom-48 left-8 font-body text-[10px] tracking-widest text-muted uppercase z-0"
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.7 }}
+        className="absolute top-32 right-4 font-body text-[10px] tracking-widest text-muted uppercase z-20 text-right"
       >
-        Est. 2021
+        Video Editor &amp; Co.
       </motion.div>
       <motion.div 
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 1.4 }}
-        className="absolute top-48 right-8 font-body text-[10px] tracking-widest text-muted uppercase z-0 text-right"
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.7 }}
+        className="absolute top-auto bottom-[25vh] left-4 font-body text-[10px] tracking-widest text-muted uppercase z-20"
       >
-        Video Editor<br/>& Colorist
+        Est. 2021
       </motion.div>
 
       {/* Bottom Footer of Hero */}
       <motion.div 
-        initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 1.5 }}
-        className="relative z-20 w-full px-6 flex justify-between items-end mt-12 pb-6 font-body text-xs md:text-sm uppercase tracking-wide border-t border-grid-line pt-6"
+        initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 1.0 }}
+        className="relative z-20 w-full px-4 flex justify-between items-end mt-24 mb-4 font-body text-xs md:text-sm uppercase tracking-wide border-t border-grid-line pt-6"
       >
         <div className="max-w-xs text-muted leading-relaxed normal-case">
           My focus is on creating visuals<br />
-          that feel like <span className="text-text italic font-medium pt-1">scenes</span>, not just content.
+          that feel like <span className="text-text italic font-medium pt-1">scenes</span>. not just content.
         </div>
 
         <a href="#contact" className="group flex items-center gap-2 hover:text-accent transition-colors duration-300">
-          (SCROLL TO EXPLORE) 
+          (SCROLL TO EXPLORE) — 
           <span className="block w-4 h-[1px] bg-current group-hover:w-8 transition-all duration-300" />
         </a>
       </motion.div>
